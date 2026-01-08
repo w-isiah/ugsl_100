@@ -1,0 +1,72 @@
+{% extends "layouts/base.html" %}
+{% block title %}UGSL Videos{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+  <div class="row mb-3">
+    <div class="col-md-12">
+      <a href="{{ url_for('videos.upload_video') }}"
+         class="btn btn-success">
+        <i class="fas fa-upload"></i> Upload New Video
+      </a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">UGSL Video Library</h3>
+    </div>
+
+    <div class="card-body table-responsive p-0">
+      <table class="table table-hover text-nowrap">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Word / Phrase</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for video in videos %}
+          <tr>
+            <td>{{ video.id }}</td>
+            <td>{{ video.title }}</td>
+            <td>{{ video.category or "-" }}</td>
+            <td>
+              {% if video.approved %}
+                <span class="badge badge-success">Approved</span>
+              {% else %}
+                <span class="badge badge-warning">Pending</span>
+              {% endif %}
+            </td>
+            <td>{{ video.created_at.strftime("%Y-%m-%d") }}</td>
+            <td>
+              <a href="{{ url_for('videos.edit_video', video_id=video.id) }}"
+                 class="btn btn-sm btn-primary">
+                Edit
+              </a>
+
+              <form method="POST"
+                    action="{{ url_for('videos.delete_video', video_id=video.id) }}"
+                    style="display:inline;"
+                    onsubmit="return confirm('Delete this video?');">
+                <button class="btn btn-sm btn-danger">
+                  Delete
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

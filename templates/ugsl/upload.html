@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Upload media - UGSL{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Upload UGSL Media</h3>
+        </div>
+        <div class="card-body">
+          <form id="upload-form" enctype="multipart/form-data">
+            <div class="form-group">
+              <label for="file">Choose video or image</label>
+              <input type="file" id="file" name="file" accept="video/*,image/*" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label for="sign">Sign (optional)</label>
+              <select id="sign" name="sign" class="form-control">
+                <option value="">-- No sign / unlabelled --</option>
+                {% for sign in signs %}
+                <option value="{{ sign.id }}">{{ sign.code }} — {{ sign.gloss }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="media_type">Type</label>
+              <select id="media_type" name="media_type" class="form-control">
+                <option value="video">Video</option>
+                <option value="image">Image</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <button type="submit" class="btn btn-primary" id="upload-btn">Upload</button>
+            </div>
+
+            <div class="progress" style="height:20px; display:none;" id="upload-progress">
+              <div class="progress-bar" id="upload-progress-bar" role="progressbar" style="width:0%">0%</div>
+            </div>
+
+            <div id="upload-result" class="mt-3"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/ugsl-upload.js') }}"></script>
+{% endblock %}

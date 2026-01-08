@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Media - {{ media.filename }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Media: {{ media.filename }}</h3>
+        </div>
+        <div class="card-body">
+          {% if media.media_type == 'video' %}
+          <video id="media-player" width="100%" controls>
+            <source src="{{ media_url }}" type="{{ media.content_type or 'video/mp4' }}">
+            Your browser does not support HTML5 video.
+          </video>
+          {% else %}
+          <img src="{{ media_url }}" alt="{{ media.filename }}" class="img-fluid">
+          {% endif %}
+          <hr>
+          <div class="form-row">
+            <div class="col">
+              <label>Start (s)</label>
+              <div class="input-group">
+                <input id="start-time" type="number" step="0.01" class="form-control" placeholder="start">
+                <div class="input-group-append">
+                  <button id="set-start" class="btn btn-outline-secondary" type="button">From Player</button>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <label>End (s)</label>
+              <div class="input-group">
+                <input id="end-time" type="number" step="0.01" class="form-control" placeholder="end">
+                <div class="input-group-append">
+                  <button id="set-end" class="btn btn-outline-secondary" type="button">From Player</button>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <label>Label</label>
+              <input id="label-text" type="text" class="form-control" placeholder="Sign code or text">
+            </div>
+            <div class="col-2 d-flex align-items-end">
+              <button id="add-annotation" class="btn btn-success btn-block">Add</button>
+            </div>
+          </div>
+
+          <hr>
+          <h5>Annotations</h5>
+          <ul id="annotations-list" class="list-group">
+            {% for ann in annotations %}
+            <li class="list-group-item">
+              <strong>{{ ann.label }}</strong>
+              {% if ann.start_time is not none %} — {{ ann.start_time }}s to {{ ann.end_time }}s {% endif %}
+              <span class="float-right text-muted">{{ ann.created_at }}</span>
+            </li>
+            {% else %}
+            <li class="list-group-item text-muted">No annotations yet</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <!-- Metadata / Sign info -->
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Meta</h3></div>
+        <div class="card-body">
+          <p><strong>Sign:</strong> {% if media.sign %} {{ media.sign.code }} — {{ media.sign.gloss }} {% else %} - {% endif %}</p>
+          <p><strong>Type:</strong> {{ media.media_type }}</p>
+          <p><strong>Duration:</strong> {{ media.duration or '-' }} s</p>
+          <p><strong>Processed:</strong> {{ 'Yes' if media.processed else 'No' }}</p>
+        </div>
+      </div>
+
+      <!-- Thumbnails / frames preview placeholder -->
+      <div class="card mt-3">
+        <div class="card-header"><h3 class="card-title">Thumbnails</h3></div>
+        <div class="card-body" id="thumbnails">
+          {% if thumbnails %}
+            {% for t in thumbnails %}
+              <img src="{{ t }}" class="img-thumbnail mb-2" style="width:100%;">
+            {% endfor %}
+          {% else %}
+            <p class="text-muted">No thumbnails available</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const MEDIA_ID = {{ media.id }};
+</script>
+<script src="{{ url_for('static', filename='js/ugsl-annotation.js') }}"></script>
+{% endblock %}

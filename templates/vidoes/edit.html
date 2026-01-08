@@ -1,0 +1,62 @@
+{% extends "layouts/base.html" %}
+{% block title %}Edit UGSL Video{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-8">
+
+      <div class="card card-info">
+        <div class="card-header">
+          <h3 class="card-title">Edit UGSL Video</h3>
+        </div>
+
+        <form method="POST">
+          {{ form.hidden_tag() }}
+
+          <div class="card-body">
+
+            <div class="form-group">
+              {{ form.title.label }}
+              {{ form.title(class="form-control") }}
+            </div>
+
+            <div class="form-group">
+              {{ form.category.label }}
+              {{ form.category(class="form-control") }}
+            </div>
+
+            <div class="form-group">
+              {{ form.description.label }}
+              {{ form.description(class="form-control", rows=3) }}
+            </div>
+
+            <div class="form-group form-check">
+              {{ form.approved(class="form-check-input") }}
+              {{ form.approved.label(class="form-check-label") }}
+            </div>
+
+            <div class="form-group">
+              <label>Preview</label>
+              <video width="100%" controls>
+                <source src="{{ url_for('static', filename='uploads/videos/' + video.filename) }}">
+              </video>
+            </div>
+
+          </div>
+
+          <div class="card-footer">
+            <button class="btn btn-info">Save Changes</button>
+            <a href="{{ url_for('videos.list_videos') }}"
+               class="btn btn-secondary">
+              Back
+            </a>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
